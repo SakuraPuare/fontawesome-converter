@@ -3,4 +3,4 @@ click==8.5.1
 loguru==0.7.3
 Pillow==13.0.0
 setuptools==84.2.1
-tqdm==4.70.1
+tqdm==4.70.2

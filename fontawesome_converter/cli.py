@@ -28,7 +28,7 @@ def cli(ctx, log_level):
 @click.argument('fa_path', type=click.Path(exists=True, file_okay=False, dir_okay=True))
 @click.option('--style', type=click.Choice(['solid', 'regular', 'brands']), default='solid',
               help='Icon style (solid, regular, or brands)')
-@click.option('--size', type=int, default=512, help='Output size in pixels')
+@click.option('--size', type=click.IntRange(min=16), default=512, help='Maximum output size in pixels')
 @click.option('--color', help='Color for the icon (as hex code, e.g. "#FF0000")')
 @click.option('--render-method', type=click.Choice(['svg', 'font']), default='svg',
               help='Method to use for rendering (svg or font)')
@@ -86,7 +86,7 @@ def convert(
 @click.argument('fa_path', type=click.Path(exists=True, file_okay=False, dir_okay=True))
 @click.option('--style', type=click.Choice(['solid', 'regular', 'brands']),
               help='Filter by icon style (solid, regular, or brands)')
-@click.option('--size', type=int, default=512, help='Output size in pixels')
+@click.option('--size', type=click.IntRange(min=16), default=512, help='Maximum output size in pixels')
 @click.option('--color', help='Color for the icon (as hex code, e.g. "#FF0000")')
 @click.option('--render-method', type=click.Choice(['svg', 'font']), default='svg',
               help='Method to use for rendering (svg or font)')
